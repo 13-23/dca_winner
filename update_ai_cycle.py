@@ -309,12 +309,36 @@ def bigtech_debt():
                      "url": "https://www.sec.gov/edgar/search/"}}
 
 
+def bigtech_capex():
+    # Cash purchases of PP&E, excluding noncash leases and guidance.
+    current = previous = 0
+    periods = []
+    details = []
+    for cik in BIGTECH:
+        values = annual_series(facts(cik), CAPEX)
+        if len(values) < 2:
+            raise ValueError(f"CIK {cik}: missing annual CAPEX")
+        latest, prior = sorted(values)[-2:][::-1]
+        if not 350 <= (latest - prior).days <= 380:
+            raise ValueError(f"CIK {cik}: nonconsecutive fiscal years")
+        current += values[latest]
+        previous += values[prior]
+        periods.append(latest)
+        details.append({"cik": cik, "date": latest.isoformat(), "previous_date": prior.isoformat(),
+                        "current": values[latest] / 1e9, "previous": values[prior] / 1e9,
+                        "url": f"{SEC}/api/xbrl/companyfacts/CIK{cik:010d}.json"})
+    return {"capex": {"current": current / 1e9, "previous": previous / 1e9,
+                      "date": min(periods).isoformat(), "unit": "USD billion",
+                      "source": "SEC 10-K · cash PP&E purchases · five companies",
+                      "url": "https://www.sec.gov/edgar/search/", "components": details}}
+
+
 def update(path=pathlib.Path("data/ai-cycle.json")):
     path.parent.mkdir(exist_ok=True)
     old = json.loads(path.read_text()) if path.exists() else {}
     status = {}
     errors = {}
-    for keys, collect_source in [(("yield",), collect), (tuple(BALANCES), nv), (("fcf",), bigtech_fcf), (("debt",), bigtech_debt)]:
+    for keys, collect_source in [(("yield",), collect), (tuple(BALANCES), nv), (("fcf",), bigtech_fcf), (("debt",), bigtech_debt), (("capex",), bigtech_capex)]:
         try:
             for key, item in collect_source().items():
                 if key in old and item["date"] < old[key]["date"]:
