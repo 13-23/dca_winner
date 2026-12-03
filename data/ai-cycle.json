@@ -1,9 +1,9 @@
 {
   "yield": {
-    "current": 4.93,
-    "previous": 4.92,
-    "date": "2026-11-30",
-    "source": "FRED DGS10 · 2026-11-23 비교",
+    "current": 5.06,
+    "previous": 4.91,
+    "date": "2026-12-01",
+    "source": "FRED DGS10 · 2026-11-24 비교",
     "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "inventory": {
@@ -28,7 +28,7 @@
     "debt": "unavailable",
     "capex": "unavailable"
   },
-  "_attempted": "2026-12-02T13:51:48.559445+00:00",
+  "_attempted": "2026-12-03T18:07:07.767124+00:00",
   "_errors": {
     "fcf": "ValueError: CIK 320193: HTTPError: HTTP Error 403: Forbidden; CIK 789019: HTTPError: HTTP Error 403: Forbidden; CIK 1652044: HTTPError: HTTP Error 403: Forbidden; CIK 1018724: HTTPError: HTTP Error 403: Forbidden; CIK 1326801: HTTPError: HTTP Error 403: Forbidden",
     "debt": "ValueError: CIK 320193: HTTPError: HTTP Error 403: Forbidden; CIK 789019: HTTPError: HTTP Error 403: Forbidden; CIK 1652044: HTTPError: HTTP Error 403: Forbidden; CIK 1018724: HTTPError: HTTP Error 403: Forbidden; CIK 1326801: HTTPError: HTTP Error 403: Forbidden",

@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-02 22:51 KST",
+ "updated": "2026-12-04 03:06 KST",
  "items": [
   {
    "symbol": "^KS11",
    "name": "KOSPI Composite Index",
    "currency": "KRW",
    "first": "1996-12-11",
-   "last": "2026-12-02",
+   "last": "2026-12-03",
    "label": "코스피",
    "group": "지수",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:50:29.418149+00:00",
-    "attemptedAt": "2026-12-02T13:50:30.341993+00:00"
+    "closeDate": "2026-12-03",
+    "fetchedAt": "2026-12-03T18:05:16.825666+00:00",
+    "attemptedAt": "2026-12-03T18:05:17.926227+00:00"
    }
   },
   {
@@ -21,14 +21,14 @@
    "name": "Kosdaq Composite Index",
    "currency": "KRW",
    "first": "2000-10-16",
-   "last": "2026-12-02",
+   "last": "2026-12-03",
    "label": "코스닥",
    "group": "지수",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:50:31.510104+00:00",
-    "attemptedAt": "2026-12-02T13:50:32.020434+00:00"
+    "closeDate": "2026-12-03",
+    "fetchedAt": "2026-12-03T18:05:19.338486+00:00",
+    "attemptedAt": "2026-12-03T18:05:19.898920+00:00"
    }
   },
   {
@@ -36,14 +36,14 @@
    "name": "NASDAQ Composite",
    "currency": "USD",
    "first": "1971-02-05",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "나스닥 종합",
    "group": "지수",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:33.277256+00:00",
-    "attemptedAt": "2026-12-02T13:50:33.327979+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:21.473832+00:00",
+    "attemptedAt": "2026-12-03T18:05:21.541219+00:00"
    }
   },
   {
@@ -51,14 +51,14 @@
    "name": "NASDAQ-100",
    "currency": "USD",
    "first": "1985-10-01",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "나스닥 100",
    "group": "지수",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:34.540287+00:00",
-    "attemptedAt": "2026-12-02T13:50:34.578476+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:23.051043+00:00",
+    "attemptedAt": "2026-12-03T18:05:23.101067+00:00"
    }
   },
   {
@@ -66,14 +66,14 @@
    "name": "Dow Jones Industrial Average",
    "currency": "USD",
    "first": "1992-01-02",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "다우존스",
    "group": "지수",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:35.775161+00:00",
-    "attemptedAt": "2026-12-02T13:50:35.809171+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:24.510962+00:00",
+    "attemptedAt": "2026-12-03T18:05:24.555557+00:00"
    }
   },
   {
@@ -81,14 +81,14 @@
    "name": "S&P 500",
    "currency": "USD",
    "first": "1970-01-02",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "S&P 500",
    "group": "지수",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:37.062371+00:00",
-    "attemptedAt": "2026-12-02T13:50:37.113343+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:26.109723+00:00",
+    "attemptedAt": "2026-12-03T18:05:26.177907+00:00"
    }
   },
   {
@@ -96,14 +96,14 @@
    "name": "KODEX 200",
    "currency": "KRW",
    "first": "2007-01-29",
-   "last": "2026-12-02",
+   "last": "2026-12-03",
    "label": "KODEX 200",
    "group": "국내 ETF",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:50:38.263774+00:00",
-    "attemptedAt": "2026-12-02T13:50:38.277849+00:00"
+    "closeDate": "2026-12-03",
+    "fetchedAt": "2026-12-03T18:05:27.585180+00:00",
+    "attemptedAt": "2026-12-03T18:05:27.603541+00:00"
    }
   },
   {
@@ -111,14 +111,14 @@
    "name": "Kodex Leverage",
    "currency": "KRW",
    "first": "2010-02-22",
-   "last": "2026-12-02",
+   "last": "2026-12-03",
    "label": "KODEX 레버리지",
    "group": "국내 ETF",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:50:39.405446+00:00",
-    "attemptedAt": "2026-12-02T13:50:39.417884+00:00"
+    "closeDate": "2026-12-03",
+    "fetchedAt": "2026-12-03T18:05:28.935904+00:00",
+    "attemptedAt": "2026-12-03T18:05:28.952073+00:00"
    }
   },
   {
@@ -126,14 +126,14 @@
    "name": "KODEX KOSDAQ150 Leverage",
    "currency": "KRW",
    "first": "2015-12-17",
-   "last": "2026-12-02",
+   "last": "2026-12-03",
    "label": "KODEX 코스닥150레버리지",
    "group": "국내 ETF",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:50:40.534336+00:00",
-    "attemptedAt": "2026-12-02T13:50:40.542527+00:00"
+    "closeDate": "2026-12-03",
+    "fetchedAt": "2026-12-03T18:05:30.279539+00:00",
+    "attemptedAt": "2026-12-03T18:05:30.290368+00:00"
    }
   },
   {
@@ -141,14 +141,14 @@
    "name": "KODEX KOSDAQ 150",
    "currency": "KRW",
    "first": "2015-10-01",
-   "last": "2026-12-02",
+   "last": "2026-12-03",
    "label": "KODEX 코스닥150",
    "group": "국내 ETF",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:50:41.651848+00:00",
-    "attemptedAt": "2026-12-02T13:50:41.660811+00:00"
+    "closeDate": "2026-12-03",
+    "fetchedAt": "2026-12-03T18:05:31.629547+00:00",
+    "attemptedAt": "2026-12-03T18:05:31.641301+00:00"
    }
   },
   {
@@ -156,14 +156,14 @@
    "name": "Mirae Asset TIGER USA NASDAQ 100 ETF",
    "currency": "KRW",
    "first": "2010-10-18",
-   "last": "2026-12-02",
+   "last": "2026-12-03",
    "label": "TIGER 미국나스닥100",
    "group": "국내 ETF",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:50:42.784698+00:00",
-    "attemptedAt": "2026-12-02T13:50:42.797468+00:00"
+    "closeDate": "2026-12-03",
+    "fetchedAt": "2026-12-03T18:05:33.000947+00:00",
+    "attemptedAt": "2026-12-03T18:05:33.017701+00:00"
    }
   },
   {
@@ -171,14 +171,14 @@
    "name": "Mirae Asset Maps Management - Mirae Asset Tiger S&P500 ETF",
    "currency": "KRW",
    "first": "2020-08-07",
-   "last": "2026-12-02",
+   "last": "2026-12-03",
    "label": "TIGER 미국S&P500",
    "group": "국내 ETF",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:50:43.885870+00:00",
-    "attemptedAt": "2026-12-02T13:50:43.891105+00:00"
+    "closeDate": "2026-12-03",
+    "fetchedAt": "2026-12-03T18:05:34.301184+00:00",
+    "attemptedAt": "2026-12-03T18:05:34.307893+00:00"
    }
   },
   {
@@ -186,14 +186,14 @@
    "name": "Invesco QQQ Trust",
    "currency": "USD",
    "first": "1999-03-10",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "QQQ (나스닥100)",
    "group": "미국 ETF",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:45.101107+00:00",
-    "attemptedAt": "2026-12-02T13:50:45.125698+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:35.817278+00:00",
+    "attemptedAt": "2026-12-03T18:05:35.849821+00:00"
    }
   },
   {
@@ -201,14 +201,14 @@
    "name": "ProShares Ultra QQQ",
    "currency": "USD",
    "first": "2006-06-21",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "QLD (나스닥100 2배)",
    "group": "미국 레버리지 ETF·ETN",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:46.289998+00:00",
-    "attemptedAt": "2026-12-02T13:50:46.308316+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:37.300108+00:00",
+    "attemptedAt": "2026-12-03T18:05:37.324411+00:00"
    }
   },
   {
@@ -216,14 +216,14 @@
    "name": "ProShares UltraPro QQQ",
    "currency": "USD",
    "first": "2010-02-11",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "TQQQ (나스닥100 3배)",
    "group": "미국 레버리지 ETF·ETN",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:47.465506+00:00",
-    "attemptedAt": "2026-12-02T13:50:47.480639+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:38.740337+00:00",
+    "attemptedAt": "2026-12-03T18:05:38.760249+00:00"
    }
   },
   {
@@ -231,14 +231,14 @@
    "name": "ProShares Ultra S&P500",
    "currency": "USD",
    "first": "2006-06-21",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "SSO (S&P500 2배)",
    "group": "미국 레버리지 ETF·ETN",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:48.651751+00:00",
-    "attemptedAt": "2026-12-02T13:50:48.670180+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:40.266969+00:00",
+    "attemptedAt": "2026-12-03T18:05:40.291237+00:00"
    }
   },
   {
@@ -246,14 +246,14 @@
    "name": "ProShares UltraPro S&P500",
    "currency": "USD",
    "first": "2009-06-25",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "UPRO (S&P500 3배)",
    "group": "미국 레버리지 ETF·ETN",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:49.837710+00:00",
-    "attemptedAt": "2026-12-02T13:50:49.853490+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:41.630037+00:00",
+    "attemptedAt": "2026-12-03T18:05:41.652410+00:00"
    }
   },
   {
@@ -261,14 +261,14 @@
    "name": "ProShares Ultra Semiconductors",
    "currency": "USD",
    "first": "2007-02-01",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "USD (반도체 2배)",
    "group": "미국 레버리지 ETF·ETN",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:51.092632+00:00",
-    "attemptedAt": "2026-12-02T13:50:51.110548+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:43.115011+00:00",
+    "attemptedAt": "2026-12-03T18:05:43.138748+00:00"
    }
   },
   {
@@ -276,14 +276,14 @@
    "name": "Direxion Daily Semiconductor Bull 3X Shares",
    "currency": "USD",
    "first": "2010-03-11",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "SOXL (반도체 3배)",
    "group": "미국 레버리지 ETF·ETN",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:52.282998+00:00",
-    "attemptedAt": "2026-12-02T13:50:52.298156+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:44.546163+00:00",
+    "attemptedAt": "2026-12-03T18:05:44.566591+00:00"
    }
   },
   {
@@ -291,14 +291,14 @@
    "name": "Direxion Daily Technology Bull 3X Shares",
    "currency": "USD",
    "first": "2008-12-30",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "TECL (기술주 3배)",
    "group": "미국 레버리지 ETF·ETN",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:53.460024+00:00",
-    "attemptedAt": "2026-12-02T13:50:53.476142+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:45.972081+00:00",
+    "attemptedAt": "2026-12-03T18:05:45.999995+00:00"
    }
   },
   {
@@ -306,14 +306,14 @@
    "name": "MicroSectors FANG+ 3X Leveraged",
    "currency": "USD",
    "first": "2025-02-20",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "FNGU (FANG+ 3배 ETN)",
    "group": "미국 레버리지 ETF·ETN",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:54.541213+00:00",
-    "attemptedAt": "2026-12-02T13:50:54.543058+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:47.228986+00:00",
+    "attemptedAt": "2026-12-03T18:05:47.231407+00:00"
    }
   },
   {
@@ -321,14 +321,14 @@
    "name": "State Street SPDR S&P 500 ETF Trust",
    "currency": "USD",
    "first": "1993-01-29",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "SPY (S&P500)",
    "group": "미국 ETF",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:55.781395+00:00",
-    "attemptedAt": "2026-12-02T13:50:55.811621+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:48.842197+00:00",
+    "attemptedAt": "2026-12-03T18:05:48.882405+00:00"
    }
   },
   {
@@ -336,14 +336,14 @@
    "name": "Vanguard S&P 500 ETF",
    "currency": "USD",
    "first": "2010-09-09",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "VOO (S&P500)",
    "group": "미국 ETF",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:56.973420+00:00",
-    "attemptedAt": "2026-12-02T13:50:56.988852+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:50.248763+00:00",
+    "attemptedAt": "2026-12-03T18:05:50.268140+00:00"
    }
   },
   {
@@ -351,14 +351,14 @@
    "name": "State Street SPDR Dow Jones Industrial Average ETF Trust",
    "currency": "USD",
    "first": "1998-01-20",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "DIA (다우30)",
    "group": "미국 ETF",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:58.253823+00:00",
-    "attemptedAt": "2026-12-02T13:50:58.279489+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:51.789618+00:00",
+    "attemptedAt": "2026-12-03T18:05:51.824512+00:00"
    }
   },
   {
@@ -366,14 +366,14 @@
    "name": "Schwab U.S. Dividend Equity ETF",
    "currency": "USD",
    "first": "2011-10-20",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "SCHD (배당)",
    "group": "미국 ETF",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:50:59.440967+00:00",
-    "attemptedAt": "2026-12-02T13:50:59.454668+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:53.221431+00:00",
+    "attemptedAt": "2026-12-03T18:05:53.240400+00:00"
    }
   },
   {
@@ -385,10 +385,10 @@
    "label": "삼성전자",
    "group": "개별 종목",
    "quoteUpdate": {
-    "status": "collected",
+    "status": "unchanged",
     "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:51:00.627227+00:00",
-    "attemptedAt": "2026-12-02T13:51:00.648704+00:00"
+    "fetchedAt": "2026-12-03T18:05:54.697870+00:00",
+    "attemptedAt": "2026-12-03T18:05:54.726353+00:00"
    }
   },
   {
@@ -400,10 +400,10 @@
    "label": "SK하이닉스",
    "group": "개별 종목",
    "quoteUpdate": {
-    "status": "collected",
+    "status": "unchanged",
     "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:51:01.854301+00:00",
-    "attemptedAt": "2026-12-02T13:51:01.875549+00:00"
+    "fetchedAt": "2026-12-03T18:05:56.209275+00:00",
+    "attemptedAt": "2026-12-03T18:05:56.237792+00:00"
    }
   },
   {
@@ -411,14 +411,14 @@
    "name": "Apple Inc.",
    "currency": "USD",
    "first": "1980-12-12",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "애플",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:03.166287+00:00",
-    "attemptedAt": "2026-12-02T13:51:03.206744+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:57.796276+00:00",
+    "attemptedAt": "2026-12-03T18:05:57.850747+00:00"
    }
   },
   {
@@ -426,14 +426,14 @@
    "name": "Microsoft Corporation",
    "currency": "USD",
    "first": "1986-03-13",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "마이크로소프트",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:04.469642+00:00",
-    "attemptedAt": "2026-12-02T13:51:04.505354+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:05:59.392099+00:00",
+    "attemptedAt": "2026-12-03T18:05:59.439943+00:00"
    }
   },
   {
@@ -441,14 +441,14 @@
    "name": "NVIDIA Corporation",
    "currency": "USD",
    "first": "1999-01-22",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "엔비디아",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:05.698922+00:00",
-    "attemptedAt": "2026-12-02T13:51:05.723540+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:00.928219+00:00",
+    "attemptedAt": "2026-12-03T18:06:00.961556+00:00"
    }
   },
   {
@@ -456,14 +456,14 @@
    "name": "Tesla, Inc.",
    "currency": "USD",
    "first": "2010-06-29",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "테슬라",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:06.853663+00:00",
-    "attemptedAt": "2026-12-02T13:51:06.868603+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:02.269952+00:00",
+    "attemptedAt": "2026-12-03T18:06:02.290317+00:00"
    }
   },
   {
@@ -471,14 +471,14 @@
    "name": "Advanced Micro Devices, Inc.",
    "currency": "USD",
    "first": "1980-03-17",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "AMD",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:08.083075+00:00",
-    "attemptedAt": "2026-12-02T13:51:08.123346+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:03.824199+00:00",
+    "attemptedAt": "2026-12-03T18:06:03.877510+00:00"
    }
   },
   {
@@ -486,14 +486,14 @@
    "name": "Broadcom Inc.",
    "currency": "USD",
    "first": "2009-08-06",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "브로드컴",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:09.270975+00:00",
-    "attemptedAt": "2026-12-02T13:51:09.286669+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:05.286180+00:00",
+    "attemptedAt": "2026-12-03T18:06:05.307424+00:00"
    }
   },
   {
@@ -501,14 +501,14 @@
    "name": "Alphabet Inc.",
    "currency": "USD",
    "first": "2004-08-19",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "알파벳 A",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:10.455496+00:00",
-    "attemptedAt": "2026-12-02T13:51:10.475861+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:06.753074+00:00",
+    "attemptedAt": "2026-12-03T18:06:06.780128+00:00"
    }
   },
   {
@@ -516,14 +516,14 @@
    "name": "Amazon.com, Inc.",
    "currency": "USD",
    "first": "1997-05-15",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "아마존",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:11.660976+00:00",
-    "attemptedAt": "2026-12-02T13:51:11.687512+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:08.067496+00:00",
+    "attemptedAt": "2026-12-03T18:06:08.102890+00:00"
    }
   },
   {
@@ -531,14 +531,14 @@
    "name": "Meta Platforms, Inc.",
    "currency": "USD",
    "first": "2012-05-18",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "메타 플랫폼스",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:12.810895+00:00",
-    "attemptedAt": "2026-12-02T13:51:12.824188+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:09.317875+00:00",
+    "attemptedAt": "2026-12-03T18:06:09.335467+00:00"
    }
   },
   {
@@ -546,14 +546,14 @@
    "name": "Direxion Daily South Korea Bull 3X Shares",
    "currency": "USD",
    "first": "2013-04-10",
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "label": "KORU (한국 3배)",
    "group": "미국 레버리지 ETF·ETN",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:13.954550+00:00",
-    "attemptedAt": "2026-12-02T13:51:13.966957+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:10.614964+00:00",
+    "attemptedAt": "2026-12-03T18:06:10.631807+00:00"
    },
    "aliases": [
     "한국",
@@ -570,10 +570,10 @@
    "label": "카카오",
    "group": "개별 종목",
    "quoteUpdate": {
-    "status": "collected",
+    "status": "unchanged",
     "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:51:15.152793+00:00",
-    "attemptedAt": "2026-12-02T13:51:15.174412+00:00"
+    "fetchedAt": "2026-12-03T18:06:12.011856+00:00",
+    "attemptedAt": "2026-12-03T18:06:12.040025+00:00"
    },
    "aliases": [
     "Kakao"
@@ -588,10 +588,10 @@
    "label": "네이버",
    "group": "개별 종목",
    "quoteUpdate": {
-    "status": "collected",
+    "status": "unchanged",
     "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:51:16.340643+00:00",
-    "attemptedAt": "2026-12-02T13:51:16.361722+00:00"
+    "fetchedAt": "2026-12-03T18:06:13.300956+00:00",
+    "attemptedAt": "2026-12-03T18:06:13.329414+00:00"
    },
    "aliases": [
     "NAVER"
@@ -606,10 +606,10 @@
    "label": "LG생활건강",
    "group": "개별 종목",
    "quoteUpdate": {
-    "status": "collected",
+    "status": "unchanged",
     "closeDate": "2026-12-02",
-    "fetchedAt": "2026-12-02T13:51:17.540388+00:00",
-    "attemptedAt": "2026-12-02T13:51:17.560943+00:00"
+    "fetchedAt": "2026-12-03T18:06:14.592251+00:00",
+    "attemptedAt": "2026-12-03T18:06:14.619911+00:00"
    },
    "aliases": [
     "엘지생활건강",
@@ -622,14 +622,14 @@
    "name": "Bitcoin KRW",
    "currency": "KRW",
    "first": "2014-09-17",
-   "last": "2026-12-01",
+   "last": "2026-12-02",
    "label": "비트코인(원화)",
    "group": "가상자산",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:18.699382+00:00",
-    "attemptedAt": "2026-12-02T13:51:18.715125+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:15.848565+00:00",
+    "attemptedAt": "2026-12-03T18:06:15.872506+00:00"
    },
    "aliases": [
     "BTC",
@@ -643,14 +643,14 @@
    "name": "Bitcoin USD",
    "currency": "USD",
    "first": "2014-09-17",
-   "last": "2026-12-01",
+   "last": "2026-12-02",
    "label": "비트코인(달러)",
    "group": "가상자산",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:19.849123+00:00",
-    "attemptedAt": "2026-12-02T13:51:19.866369+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:17.165088+00:00",
+    "attemptedAt": "2026-12-03T18:06:17.188890+00:00"
    },
    "aliases": [
     "BTC",
@@ -664,14 +664,14 @@
    "name": "Ethereum KRW",
    "currency": "KRW",
    "first": "2017-11-11",
-   "last": "2026-12-01",
+   "last": "2026-12-02",
    "label": "이더리움(원화)",
    "group": "가상자산",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:20.991895+00:00",
-    "attemptedAt": "2026-12-02T13:51:21.004770+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:18.446584+00:00",
+    "attemptedAt": "2026-12-03T18:06:18.464071+00:00"
    },
    "aliases": [
     "ETH",
@@ -685,14 +685,14 @@
    "name": "Ethereum USD",
    "currency": "USD",
    "first": "2017-11-09",
-   "last": "2026-12-01",
+   "last": "2026-12-02",
    "label": "이더리움(달러)",
    "group": "가상자산",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:22.124699+00:00",
-    "attemptedAt": "2026-12-02T13:51:22.137433+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:19.720125+00:00",
+    "attemptedAt": "2026-12-03T18:06:19.737060+00:00"
    },
    "aliases": [
     "ETH",
@@ -706,14 +706,14 @@
    "name": "USD/KRW",
    "currency": "KRW",
    "first": "2003-12-01",
-   "last": "2026-12-02",
+   "last": "2026-12-03",
    "label": "USD/KRW 환율",
    "group": "환율",
    "quoteUpdate": {
     "status": "collected",
-    "closeDate": "2026-12-01",
-    "fetchedAt": "2026-12-02T13:51:23.277733+00:00",
-    "attemptedAt": "2026-12-02T13:51:23.299046+00:00"
+    "closeDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T18:06:20.989604+00:00",
+    "attemptedAt": "2026-12-03T18:06:21.018126+00:00"
    },
    "hidden": true
   }
