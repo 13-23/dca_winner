@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-07 07:46 KST",
+ "updated": "2026-12-07 16:56 KST",
  "items": [
   {
    "symbol": "^KS11",
    "name": "KOSPI Composite Index",
    "currency": "KRW",
    "first": "1996-12-11",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "코스피",
    "group": "지수",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:03.418335+00:00",
-    "attemptedAt": "2026-12-06T22:46:04.546794+00:00"
+    "fetchedAt": "2026-12-07T07:55:53.979808+00:00",
+    "attemptedAt": "2026-12-07T07:55:55.130590+00:00"
    }
   },
   {
@@ -21,14 +21,14 @@
    "name": "Kosdaq Composite Index",
    "currency": "KRW",
    "first": "2000-10-16",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "코스닥",
    "group": "지수",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:05.712688+00:00",
-    "attemptedAt": "2026-12-06T22:46:06.421124+00:00"
+    "fetchedAt": "2026-12-07T07:55:56.308705+00:00",
+    "attemptedAt": "2026-12-07T07:55:57.032003+00:00"
    }
   },
   {
@@ -42,8 +42,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:07.688724+00:00",
-    "attemptedAt": "2026-12-06T22:46:07.748148+00:00"
+    "fetchedAt": "2026-12-07T07:55:58.339683+00:00",
+    "attemptedAt": "2026-12-07T07:55:58.419215+00:00"
    }
   },
   {
@@ -57,8 +57,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:08.959097+00:00",
-    "attemptedAt": "2026-12-06T22:46:09.003919+00:00"
+    "fetchedAt": "2026-12-07T07:55:59.667484+00:00",
+    "attemptedAt": "2026-12-07T07:55:59.726912+00:00"
    }
   },
   {
@@ -72,8 +72,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:10.217871+00:00",
-    "attemptedAt": "2026-12-06T22:46:10.257916+00:00"
+    "fetchedAt": "2026-12-07T07:56:00.945531+00:00",
+    "attemptedAt": "2026-12-07T07:56:00.998094+00:00"
    }
   },
   {
@@ -87,8 +87,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:11.554600+00:00",
-    "attemptedAt": "2026-12-06T22:46:11.614797+00:00"
+    "fetchedAt": "2026-12-07T07:56:02.303669+00:00",
+    "attemptedAt": "2026-12-07T07:56:02.395531+00:00"
    }
   },
   {
@@ -96,14 +96,14 @@
    "name": "KODEX 200",
    "currency": "KRW",
    "first": "2007-01-29",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "KODEX 200",
    "group": "국내 ETF",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:12.767360+00:00",
-    "attemptedAt": "2026-12-06T22:46:12.783944+00:00"
+    "fetchedAt": "2026-12-07T07:56:03.561002+00:00",
+    "attemptedAt": "2026-12-07T07:56:03.582623+00:00"
    }
   },
   {
@@ -111,14 +111,14 @@
    "name": "Kodex Leverage",
    "currency": "KRW",
    "first": "2010-02-22",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "KODEX 레버리지",
    "group": "국내 ETF",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:13.915825+00:00",
-    "attemptedAt": "2026-12-06T22:46:13.930843+00:00"
+    "fetchedAt": "2026-12-07T07:56:04.700763+00:00",
+    "attemptedAt": "2026-12-07T07:56:04.720165+00:00"
    }
   },
   {
@@ -126,14 +126,14 @@
    "name": "KODEX KOSDAQ150 Leverage",
    "currency": "KRW",
    "first": "2015-12-17",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "KODEX 코스닥150레버리지",
    "group": "국내 ETF",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:15.026388+00:00",
-    "attemptedAt": "2026-12-06T22:46:15.036115+00:00"
+    "fetchedAt": "2026-12-07T07:56:05.833164+00:00",
+    "attemptedAt": "2026-12-07T07:56:05.845799+00:00"
    }
   },
   {
@@ -141,14 +141,14 @@
    "name": "KODEX KOSDAQ 150",
    "currency": "KRW",
    "first": "2015-10-01",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "KODEX 코스닥150",
    "group": "국내 ETF",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:16.165707+00:00",
-    "attemptedAt": "2026-12-06T22:46:16.176394+00:00"
+    "fetchedAt": "2026-12-07T07:56:06.964682+00:00",
+    "attemptedAt": "2026-12-07T07:56:06.978414+00:00"
    }
   },
   {
@@ -156,14 +156,14 @@
    "name": "Mirae Asset TIGER USA NASDAQ 100 ETF",
    "currency": "KRW",
    "first": "2010-10-18",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "TIGER 미국나스닥100",
    "group": "국내 ETF",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:17.350634+00:00",
-    "attemptedAt": "2026-12-06T22:46:17.365851+00:00"
+    "fetchedAt": "2026-12-07T07:56:08.108829+00:00",
+    "attemptedAt": "2026-12-07T07:56:08.128902+00:00"
    }
   },
   {
@@ -171,14 +171,14 @@
    "name": "Mirae Asset Maps Management - Mirae Asset Tiger S&P500 ETF",
    "currency": "KRW",
    "first": "2020-08-07",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "TIGER 미국S&P500",
    "group": "국내 ETF",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:18.471405+00:00",
-    "attemptedAt": "2026-12-06T22:46:18.477692+00:00"
+    "fetchedAt": "2026-12-07T07:56:09.212927+00:00",
+    "attemptedAt": "2026-12-07T07:56:09.221114+00:00"
    }
   },
   {
@@ -192,8 +192,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:19.688947+00:00",
-    "attemptedAt": "2026-12-06T22:46:19.718529+00:00"
+    "fetchedAt": "2026-12-07T07:56:10.438146+00:00",
+    "attemptedAt": "2026-12-07T07:56:10.476628+00:00"
    }
   },
   {
@@ -207,8 +207,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:20.888981+00:00",
-    "attemptedAt": "2026-12-06T22:46:20.911044+00:00"
+    "fetchedAt": "2026-12-07T07:56:11.664190+00:00",
+    "attemptedAt": "2026-12-07T07:56:11.693989+00:00"
    }
   },
   {
@@ -222,8 +222,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:22.087879+00:00",
-    "attemptedAt": "2026-12-06T22:46:22.105883+00:00"
+    "fetchedAt": "2026-12-07T07:56:12.872441+00:00",
+    "attemptedAt": "2026-12-07T07:56:12.896198+00:00"
    }
   },
   {
@@ -237,8 +237,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:23.341214+00:00",
-    "attemptedAt": "2026-12-06T22:46:23.370830+00:00"
+    "fetchedAt": "2026-12-07T07:56:14.085166+00:00",
+    "attemptedAt": "2026-12-07T07:56:14.114224+00:00"
    }
   },
   {
@@ -252,8 +252,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:24.522423+00:00",
-    "attemptedAt": "2026-12-06T22:46:24.540937+00:00"
+    "fetchedAt": "2026-12-07T07:56:15.274621+00:00",
+    "attemptedAt": "2026-12-07T07:56:15.299745+00:00"
    }
   },
   {
@@ -267,8 +267,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:25.745604+00:00",
-    "attemptedAt": "2026-12-06T22:46:25.766874+00:00"
+    "fetchedAt": "2026-12-07T07:56:16.497202+00:00",
+    "attemptedAt": "2026-12-07T07:56:16.525144+00:00"
    }
   },
   {
@@ -282,8 +282,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:26.957987+00:00",
-    "attemptedAt": "2026-12-06T22:46:26.975793+00:00"
+    "fetchedAt": "2026-12-07T07:56:17.688550+00:00",
+    "attemptedAt": "2026-12-07T07:56:17.716390+00:00"
    }
   },
   {
@@ -297,8 +297,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:28.140754+00:00",
-    "attemptedAt": "2026-12-06T22:46:28.159733+00:00"
+    "fetchedAt": "2026-12-07T07:56:18.873692+00:00",
+    "attemptedAt": "2026-12-07T07:56:18.898928+00:00"
    }
   },
   {
@@ -312,8 +312,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:29.226821+00:00",
-    "attemptedAt": "2026-12-06T22:46:29.229031+00:00"
+    "fetchedAt": "2026-12-07T07:56:19.961557+00:00",
+    "attemptedAt": "2026-12-07T07:56:19.964416+00:00"
    }
   },
   {
@@ -327,8 +327,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:30.480846+00:00",
-    "attemptedAt": "2026-12-06T22:46:30.516979+00:00"
+    "fetchedAt": "2026-12-07T07:56:21.226521+00:00",
+    "attemptedAt": "2026-12-07T07:56:21.274370+00:00"
    }
   },
   {
@@ -342,8 +342,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:31.727460+00:00",
-    "attemptedAt": "2026-12-06T22:46:31.744920+00:00"
+    "fetchedAt": "2026-12-07T07:56:22.421220+00:00",
+    "attemptedAt": "2026-12-07T07:56:22.444570+00:00"
    }
   },
   {
@@ -357,8 +357,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:33.007582+00:00",
-    "attemptedAt": "2026-12-06T22:46:33.038208+00:00"
+    "fetchedAt": "2026-12-07T07:56:23.702866+00:00",
+    "attemptedAt": "2026-12-07T07:56:23.743525+00:00"
    }
   },
   {
@@ -372,8 +372,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:34.194328+00:00",
-    "attemptedAt": "2026-12-06T22:46:34.210578+00:00"
+    "fetchedAt": "2026-12-07T07:56:24.886753+00:00",
+    "attemptedAt": "2026-12-07T07:56:24.908625+00:00"
    }
   },
   {
@@ -381,14 +381,14 @@
    "name": "Samsung Electronics Co., Ltd.",
    "currency": "KRW",
    "first": "2000-01-04",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "삼성전자",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:35.387508+00:00",
-    "attemptedAt": "2026-12-06T22:46:35.413089+00:00"
+    "fetchedAt": "2026-12-07T07:56:26.166087+00:00",
+    "attemptedAt": "2026-12-07T07:56:26.199934+00:00"
    }
   },
   {
@@ -396,14 +396,14 @@
    "name": "SK hynix Inc.",
    "currency": "KRW",
    "first": "2000-01-04",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "SK하이닉스",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:36.617626+00:00",
-    "attemptedAt": "2026-12-06T22:46:36.643073+00:00"
+    "fetchedAt": "2026-12-07T07:56:27.392792+00:00",
+    "attemptedAt": "2026-12-07T07:56:27.426635+00:00"
    }
   },
   {
@@ -417,8 +417,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:37.963296+00:00",
-    "attemptedAt": "2026-12-06T22:46:38.012542+00:00"
+    "fetchedAt": "2026-12-07T07:56:28.758562+00:00",
+    "attemptedAt": "2026-12-07T07:56:28.824242+00:00"
    }
   },
   {
@@ -432,8 +432,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:39.310730+00:00",
-    "attemptedAt": "2026-12-06T22:46:39.353866+00:00"
+    "fetchedAt": "2026-12-07T07:56:30.114472+00:00",
+    "attemptedAt": "2026-12-07T07:56:30.171883+00:00"
    }
   },
   {
@@ -447,8 +447,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:40.554813+00:00",
-    "attemptedAt": "2026-12-06T22:46:40.584856+00:00"
+    "fetchedAt": "2026-12-07T07:56:31.387327+00:00",
+    "attemptedAt": "2026-12-07T07:56:31.427209+00:00"
    }
   },
   {
@@ -462,8 +462,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:41.789591+00:00",
-    "attemptedAt": "2026-12-06T22:46:41.807377+00:00"
+    "fetchedAt": "2026-12-07T07:56:32.560787+00:00",
+    "attemptedAt": "2026-12-07T07:56:32.584282+00:00"
    }
   },
   {
@@ -477,8 +477,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:43.053045+00:00",
-    "attemptedAt": "2026-12-06T22:46:43.100892+00:00"
+    "fetchedAt": "2026-12-07T07:56:33.840849+00:00",
+    "attemptedAt": "2026-12-07T07:56:33.905492+00:00"
    }
   },
   {
@@ -492,8 +492,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:44.265901+00:00",
-    "attemptedAt": "2026-12-06T22:46:44.284596+00:00"
+    "fetchedAt": "2026-12-07T07:56:35.067397+00:00",
+    "attemptedAt": "2026-12-07T07:56:35.092131+00:00"
    }
   },
   {
@@ -507,8 +507,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:45.465086+00:00",
-    "attemptedAt": "2026-12-06T22:46:45.489417+00:00"
+    "fetchedAt": "2026-12-07T07:56:36.271224+00:00",
+    "attemptedAt": "2026-12-07T07:56:36.303214+00:00"
    }
   },
   {
@@ -522,8 +522,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:46.692477+00:00",
-    "attemptedAt": "2026-12-06T22:46:46.723275+00:00"
+    "fetchedAt": "2026-12-07T07:56:37.500207+00:00",
+    "attemptedAt": "2026-12-07T07:56:37.541261+00:00"
    }
   },
   {
@@ -537,8 +537,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:47.894853+00:00",
-    "attemptedAt": "2026-12-06T22:46:47.910576+00:00"
+    "fetchedAt": "2026-12-07T07:56:38.681634+00:00",
+    "attemptedAt": "2026-12-07T07:56:38.702223+00:00"
    }
   },
   {
@@ -552,8 +552,8 @@
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:49.073823+00:00",
-    "attemptedAt": "2026-12-06T22:46:49.088475+00:00"
+    "fetchedAt": "2026-12-07T07:56:39.857597+00:00",
+    "attemptedAt": "2026-12-07T07:56:39.876752+00:00"
    },
    "aliases": [
     "한국",
@@ -566,14 +566,14 @@
    "name": "Kakao Corp.",
    "currency": "KRW",
    "first": "2000-02-11",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "카카오",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:50.259722+00:00",
-    "attemptedAt": "2026-12-06T22:46:50.285585+00:00"
+    "fetchedAt": "2026-12-07T07:56:41.059918+00:00",
+    "attemptedAt": "2026-12-07T07:56:41.093197+00:00"
    },
    "aliases": [
     "Kakao"
@@ -584,14 +584,14 @@
    "name": "NAVER Corporation",
    "currency": "KRW",
    "first": "2002-10-29",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "네이버",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:51.461754+00:00",
-    "attemptedAt": "2026-12-06T22:46:51.486792+00:00"
+    "fetchedAt": "2026-12-07T07:56:42.276211+00:00",
+    "attemptedAt": "2026-12-07T07:56:42.309188+00:00"
    },
    "aliases": [
     "NAVER"
@@ -602,14 +602,14 @@
    "name": "LG H&H Co., Ltd.",
    "currency": "KRW",
    "first": "2001-04-25",
-   "last": "2026-12-04",
+   "last": "2026-12-07",
    "label": "LG생활건강",
    "group": "개별 종목",
    "quoteUpdate": {
     "status": "unchanged",
     "closeDate": "2026-12-04",
-    "fetchedAt": "2026-12-06T22:46:52.661163+00:00",
-    "attemptedAt": "2026-12-06T22:46:52.685890+00:00"
+    "fetchedAt": "2026-12-07T07:56:43.490717+00:00",
+    "attemptedAt": "2026-12-07T07:56:43.522615+00:00"
    },
    "aliases": [
     "엘지생활건강",
@@ -622,14 +622,14 @@
    "name": "Bitcoin KRW",
    "currency": "KRW",
    "first": "2014-09-17",
-   "last": "2026-12-05",
+   "last": "2026-12-06",
    "label": "비트코인(원화)",
    "group": "가상자산",
    "quoteUpdate": {
-    "status": "unchanged",
-    "closeDate": "2026-12-05",
-    "fetchedAt": "2026-12-06T22:46:53.829310+00:00",
-    "attemptedAt": "2026-12-06T22:46:53.847866+00:00"
+    "status": "collected",
+    "closeDate": "2026-12-06",
+    "fetchedAt": "2026-12-07T07:56:44.665602+00:00",
+    "attemptedAt": "2026-12-07T07:56:44.689713+00:00"
    },
    "aliases": [
     "BTC",
@@ -643,14 +643,14 @@
    "name": "Bitcoin USD",
    "currency": "USD",
    "first": "2014-09-17",
-   "last": "2026-12-05",
+   "last": "2026-12-06",
    "label": "비트코인(달러)",
    "group": "가상자산",
    "quoteUpdate": {
-    "status": "unchanged",
-    "closeDate": "2026-12-05",
-    "fetchedAt": "2026-12-06T22:46:54.972118+00:00",
-    "attemptedAt": "2026-12-06T22:46:54.992620+00:00"
+    "status": "collected",
+    "closeDate": "2026-12-06",
+    "fetchedAt": "2026-12-07T07:56:45.825582+00:00",
+    "attemptedAt": "2026-12-07T07:56:45.854479+00:00"
    },
    "aliases": [
     "BTC",
@@ -664,14 +664,14 @@
    "name": "Ethereum KRW",
    "currency": "KRW",
    "first": "2017-11-11",
-   "last": "2026-12-05",
+   "last": "2026-12-06",
    "label": "이더리움(원화)",
    "group": "가상자산",
    "quoteUpdate": {
-    "status": "unchanged",
-    "closeDate": "2026-12-05",
-    "fetchedAt": "2026-12-06T22:46:56.120721+00:00",
-    "attemptedAt": "2026-12-06T22:46:56.136053+00:00"
+    "status": "collected",
+    "closeDate": "2026-12-06",
+    "fetchedAt": "2026-12-07T07:56:46.997050+00:00",
+    "attemptedAt": "2026-12-07T07:56:47.017444+00:00"
    },
    "aliases": [
     "ETH",
@@ -685,14 +685,14 @@
    "name": "Ethereum USD",
    "currency": "USD",
    "first": "2017-11-09",
-   "last": "2026-12-05",
+   "last": "2026-12-06",
    "label": "이더리움(달러)",
    "group": "가상자산",
    "quoteUpdate": {
-    "status": "unchanged",
-    "closeDate": "2026-12-05",
-    "fetchedAt": "2026-12-06T22:46:57.244597+00:00",
-    "attemptedAt": "2026-12-06T22:46:57.259696+00:00"
+    "status": "collected",
+    "closeDate": "2026-12-06",
+    "fetchedAt": "2026-12-07T07:56:48.148951+00:00",
+    "attemptedAt": "2026-12-07T07:56:48.168707+00:00"
    },
    "aliases": [
     "ETH",
@@ -713,7 +713,7 @@
     "status": "retained",
     "closeDate": "2026-12-05",
     "fetchedAt": "2026-12-06T01:40:24.102725+00:00",
-    "attemptedAt": "2026-12-06T22:46:58.452208+00:00"
+    "attemptedAt": "2026-12-07T07:56:49.371995+00:00"
    },
    "hidden": true
   }
