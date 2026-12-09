@@ -43,9 +43,9 @@ export async function lookup(action, value) {
     const result=j.chart?.result?.[0];
     if(!result?.timestamp?.length) throw Error('해당 종목의 일별 시세가 없습니다. 종목 코드와 시장을 확인해 주세요.');
     const m=result.meta,q=result.indicators.quote[0],adj=result.indicators.adjclose?.[0]?.adjclose||[];
-    const rows=result.timestamp.map((t,i)=>[new Date((t+(m.gmtoffset||0))*1000).toISOString().slice(0,10),q.close[i],adj[i]??q.close[i],q.open?.[i]??null,q.high?.[i]??null,q.low?.[i]??null,q.volume?.[i]??null]).filter(x=>Number.isFinite(x[1])&&x[1]>0);
+    const rows=result.timestamp.map((t,i)=>[new Date((t+(m.gmtoffset||0))*1000).toISOString().slice(0,10),q.close[i],Number.isFinite(adj[i]) && adj[i] > 0 ? adj[i] : null,q.open?.[i]??null,q.high?.[i]??null,q.low?.[i]??null,q.volume?.[i]??null]).filter(x=>Number.isFinite(x[1])&&x[1]>0);
     if(!rows.length) throw Error('사용할 수 있는 종가가 없습니다.');
-    data={symbol:m.symbol||value,name:m.longName||m.shortName||value,currency:m.currency,exchange:m.exchangeName,fetchedAt:new Date().toISOString(),source:'Yahoo Finance',data:rows};
+    data={adjustedCloseVersion:1,symbol:m.symbol||value,name:m.longName||m.shortName||value,currency:m.currency,exchange:m.exchangeName,fetchedAt:new Date().toISOString(),source:'Yahoo Finance',data:rows};
   }
   if(cache.size>200) cache.delete(cache.keys().next().value);
   cache.set(key,{until:Date.now()+(action==='chart'?900000:300000),data});

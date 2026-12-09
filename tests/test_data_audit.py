@@ -25,7 +25,7 @@ class DataAuditTests(unittest.TestCase):
                 if status.get("fetchedAt") == asset.get("fetchedAt"):
                     self.assertEqual((item["first"], item["last"]), (dates[0], dates[-1]))
                     self.assertEqual(status.get("closeDate"), update_data.confirmed_date(asset))
-                self.assertTrue(all(0 < l <= min(c,o) <= max(c,o) <= h and a > 0 and v >= 0
+                self.assertTrue(all(0 < l <= min(c,o) <= max(c,o) <= h and (a is None or a > 0) and v >= 0
                                     for _,c,a,o,h,l,v in asset["data"]))
         for symbol, (_, source, report, _) in MARKETS.items():
             with self.subTest(symbol=symbol):

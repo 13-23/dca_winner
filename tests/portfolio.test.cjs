@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {simulate,compare,metrics,xirr}=require('../portfolio.js');
 const dates=['2024-01-02','2024-01-03','2024-01-04'];
 const data=(prices,days=dates)=>prices.map((p,i)=>[days[i],p,p,p,p,p,100]);
-const asset=(symbol,prices,weight=50,currency='KRW',days=dates)=>({symbol,label:symbol,currency,weight,data:data(prices,days)});
+const asset=(symbol,prices,weight=50,currency='KRW',days=dates)=>({symbol,label:symbol,currency,weight,adjustedCloseVersion:1,data:data(prices,days)});
 const options=()=>({assets:[asset('A',[100,200,100]),asset('B',[100,100,200])],amount:300,frequency:'day'});
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} != ${b}`);
 const final=r=>r.series.at(-1);

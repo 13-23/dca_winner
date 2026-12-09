@@ -95,7 +95,8 @@ def supplement_kr_index(asset, captured, cached=None):
     for row in cached.get("data", []):
         if row[0] <= cutoff and (row[0] in corrections or
                                (row[0] not in quotes and row[0] in cached.get("supplementalSources", {}))):
-            quotes[row[0]] = row
+            # Cached supplemental rows have no independently verified adjusted close.
+            quotes[row[0]] = [row[0], row[1], None, *row[3:]]
             sources[row[0]] = cached["supplementalSources"][row[0]]
     url = NAVER_CHART + "?" + urllib.parse.urlencode({"symbol":code,"timeframe":"day","count":60,"requestType":0})
     try:
@@ -111,7 +112,7 @@ def supplement_kr_index(asset, captured, cached=None):
             o, h, l, c = map(float, [opening, high, low, close])
             if not (0 < l <= min(o,c) <= max(o,c) <= h < math.inf):
                 raise ValueError("Invalid Naver index OHLC")
-            quotes[day] = [day,c,c,o,h,l,int(volume)]
+            quotes[day] = [day,c,None,o,h,l,int(volume)]
             sources[day] = NAVER_SOURCE
     except Exception as error:
         print("  WARN %-12s supplemental index feed: %s" % (asset["symbol"], error))
@@ -125,7 +126,10 @@ def merge_recent_us(asset, recent):
     cutoff = (datetime.fromisoformat(asset["fetchedAt"]) - timedelta(hours=22)).date().isoformat()
     rows = {row[0]: row for row in asset["data"]}
     overlap = next((row for row in reversed(recent["data"]) if row[0] <= cutoff and row[0] in rows), None)
-    if not overlap or any(abs(overlap[i] / rows[overlap[0]][i] - 1) > .005 for i in (1, 2)):
+    if not overlap:
+        return asset
+    base = rows[overlap[0]]
+    if any(not overlap[i] or not base[i] or abs(overlap[i] / base[i] - 1) > .005 for i in (1, 2)):
         return asset
     additions = [row for row in recent["data"] if overlap[0] < row[0] <= cutoff and row[0] not in rows]
     if not additions:
@@ -186,14 +190,16 @@ def fetch(symbol, recent=False):
         o = pick(opn, i) or cl
         h = max(pick(high, i) or cl, o, cl)
         l = min(pick(low, i) or cl, o, cl)
-        a = pick(adj, i) or cl
+        a = adj[i] if i < len(adj) else None
+        if type(a) not in (int, float) or not math.isfinite(a) or a <= 0:
+            a = None
         v = vol[i] if i < len(vol) and vol[i] else 0
         d = (epoch + timedelta(seconds=t + off)).strftime("%Y-%m-%d")
         if (pick(opn, i) is None or pick(high, i) is None or pick(low, i) is None or
                 pick(high, i) < max(o, cl) or pick(low, i) > min(o, cl)):
             estimated_ohlc_dates.append(d)
         # [날짜, 종가, 수정종가, 시가, 고가, 저가, 거래량]
-        rows[d] = [d, round(cl, 4), round(a, 4), round(o, 4), round(h, 4), round(l, 4), int(v)]
+        rows[d] = [d, round(cl, 4), a, round(o, 4), round(h, 4), round(l, 4), int(v)]
     data = [rows[k] for k in sorted(rows)]
     if symbol in {"BTC-KRW", "BTC-USD", "ETH-KRW", "ETH-USD"}:
         # Crypto trades every day; the provider's UTC candle closes at next midnight.
@@ -208,6 +214,7 @@ def fetch(symbol, recent=False):
         "currency": (meta.get("currency") or "USD").upper(),
         "exchange": meta.get("fullExchangeName") or meta.get("exchangeName") or "",
         "fetchedAt": captured.isoformat(),
+        "adjustedCloseVersion": 1,
         "ohlcEstimatedDates": sorted(set(estimated_ohlc_dates)),
         "data": data,
     }

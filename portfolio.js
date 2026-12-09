@@ -35,6 +35,13 @@ function metrics(series) {
   const last=series[series.length-1];flows.push({t:last.t,v:last.value});
   return {mdd,xirr:xirr(flows),profit:last.value-last.invested,return:last.value/last.invested-1};
 }
+function adjustedCloseError(asset, day, value) {
+  if (asset.adjustedCloseVersion !== 1)
+    return asset.symbol + ' 기존 자료의 수정종가 출처를 확인할 수 없습니다. 배당 재투자 가정을 해제해 주세요.';
+  if (!Number.isFinite(value) || value <= 0)
+    return asset.symbol + ' ' + day + ' 수정종가가 없어 배당 재투자 계산을 중단했습니다. 배당 재투자 가정을 해제해 주세요.';
+  return '';
+}
 function simulate(options) {
   const {assets,fx={},amount,frequency='month',weekday=1,monthday=1,fractional=true,adjusted=false}=options;
   if(!Array.isArray(assets)||!assets.length)throw Error('종목을 한 개 이상 선택해 주세요.');
@@ -55,7 +62,17 @@ function simulate(options) {
   const dates=new Set(options.contributionDates || (wanted===null?calendar:wanted.map(t=>calendar[lower(calendar,t)]).filter(Boolean)));
   if(!dates.size)throw Error('이 기간에는 매수일이 없습니다. 기간이나 주기를 바꿔 주세요.');
   const dateSets=assets.map(a=>new Set(a.data.map(r=>r[0])));
-  const px=assets.map(a=>{let i=0;return t=>{while(i+1<a.data.length&&a.data[i+1][0]<=t)i++;return a.data[i][adjusted?2:1];};});
+  const px = assets.map(asset => {
+    let i = 0;
+    return t => {
+      while (i + 1 < asset.data.length && asset.data[i + 1][0] <= t) i++;
+      const row = asset.data[i];
+      if (!adjusted) return row[1];
+      const error = adjustedCloseError(asset, row[0], row[2]);
+      if (error) throw Error(error);
+      return row[2];
+    };
+  });
   const rates={};for(const [cur,rows] of Object.entries(fx)){let i=0;rates[cur]=t=>{while(i+1<rows.length&&rows[i+1][0]<=t)i++;return rows[i][1];};}
   const reserveRule=options.reserveRule;
   const rawCloses=reserveRule ? assets.map(a=>new Map(a.data.map(row=>[row[0],row[1]]))) : null;
@@ -132,5 +149,5 @@ function compareMonthly(options) {
     ...(options.includeSeries ? {series:{immediate:immediate.series,reserve:reserve.series}} : {})
   };
 }
-const api={simulate,compare,compareMonthly,metrics,xirr};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PortfolioEngine=api;
+const api={adjustedCloseError,simulate,compare,compareMonthly,metrics,xirr};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PortfolioEngine=api;
 })(typeof window!=='undefined'?window:globalThis);
