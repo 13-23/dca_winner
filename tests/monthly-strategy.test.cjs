@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {compareMonthly} = require('../portfolio.js');
 
 const asset = (symbol, rows, weight = 100, currency = 'KRW') => ({
-  symbol, currency, weight, data: rows.map(([date, close, adjusted = close]) => [date, close, adjusted])
+  symbol, currency, weight, adjustedCloseVersion: 1, data: rows.map(([date, close, adjusted = close]) => [date, close, adjusted])
 });
 const closeTo = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, actual + ' != ' + expected);
 

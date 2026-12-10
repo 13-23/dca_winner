@@ -549,7 +549,7 @@
 
 <script src="valuation.js?v=historical-review"></script>
 <script src="price-summary.js?v=historical-review"></script>
-<script src="portfolio.js?v=cool-review"></script>
+<script src="portfolio.js?v=adjusted-close-1"></script>
 <script src="strategy-ui.js?v=cool-review"></script>
 <script src="index-valuation.js?v=historical-review" defer></script>
 <script src="market.js" defer></script>
@@ -614,7 +614,7 @@ const cache = new Map();
 async function loadChart(sym) {
   if (cache.has(sym)) return cache.get(sym);
   const j = await API.getChart(sym);
-  const data = PriceSummary.confirmedRows(j).map(({row:[t,c,a]}) => ({t,c,a:a ?? c}));
+  const data = PriceSummary.confirmedRows(j).map(({row:[t,c,a]}) => ({t,c,a}));
   if (!data.length) throw Error("확정 종가 또는 환율 자료가 없습니다.");
   const chart = {...j,data};
   cache.set(sym, chart); return chart;
@@ -669,20 +669,23 @@ $("open-single-strategy").addEventListener("click", () => {
 });
 
 /* ---------- 종목 불러오기 ---------- */
-async function selectSymbol(sym, label) {
+async function selectSymbol(sym, label, restoredUnit) {
   sym = sym.trim().toUpperCase(); if (!sym) return;
   window.dispatchEvent(new CustomEvent("positionmarketcontext", { detail: { symbol: sym } }));
   st.sym = sym; const my = ++st.req;
   $("single-price-summary").hidden = true;
   $("crypto-source-note").hidden = !/^(BTC|ETH)-KRW$/.test(sym);
-  st.strategyAsset = null;
-  StrategyUI.update($("single-strategy"), null);
+  st.asset = st.fx = st.strategyAsset = null;
+  st.fxErr = null;
+  st.loading = true;
+  run();
   $("assetinfo").classList.add("loading-status");
   $("assetinfo").innerHTML = `<b></b><small>시세 불러오는 중…</small>`; $("assetinfo").querySelector("b").textContent = label || sym;
   $("single-results").classList.add("loading");
   try {
     const a = await loadChart(sym);
     if (my !== st.req) return;
+    st.loading = false;
     st.asset = st.strategyAsset = a; st.fx = null; st.fxErr = null;
     PriceSummary.render($("single-price-summary"), [{...a, label}]);
     const info = $("assetinfo"); info.classList.remove("loading-status"); info.innerHTML = "<b></b><small></small><small></small>";
@@ -693,7 +696,9 @@ async function selectSymbol(sym, label) {
     if (!$("start").value || $("start").value < first || $("start").value > last) $("start").value = first;
     if (!$("end").value || $("end").value > last || $("end").value < first || st.endWasLatest) { $("end").value = last; }
     st.endWasLatest = $("end").value === last;
-    syncForm(); run();
+    syncForm();
+    if (restoredUnit && [...$("unit").options].some(o => o.value === restoredUnit)) $("unit").value = restoredUnit;
+    run();
     if (a.currency !== "KRW") {
       const fxSym = a.currency === "USD" ? "KRW=X" : a.currency + "KRW=X";
       try { const fx = await loadChart(fxSym); if (my !== st.req) return; st.fx = fx; }
@@ -702,6 +707,8 @@ async function selectSymbol(sym, label) {
     }
   } catch (e) {
     if (my !== st.req) return;
+    st.loading = false;
+    $("assetinfo").classList.remove("loading-status");
     st.asset = st.strategyAsset = null;
     $("assetinfo").innerHTML = "<b></b><small></small>";
     $("assetinfo").children[0].textContent = sym + " 불러오기 실패";
@@ -787,6 +794,7 @@ function schedule(days, startT, endT, frequency = st.freq) {
   return idx;
 }
 function simulate() {
+  if (st.loading) return { error: st.sym + " 시세 불러오는 중…" };
   const a = st.asset; if (!a) return { error: "종목을 불러오지 못했습니다. 왼쪽 종목 칸의 안내를 확인해 주세요." };
   const adj = $("adj").checked;
   const days = adj ? a.data.map(d => ({ t: d.t, c: d.a })) : a.data;
@@ -818,6 +826,10 @@ function simulate() {
   let bi = 0;
   for (let i = buyIdx[0]; i <= lastIdx; i++) {
     const p = days[i].c, t = days[i].t, r = fx(t);
+    if (adj) {
+      const error = PortfolioEngine.adjustedCloseError(a, t, p);
+      if (error) return {error};
+    }
     let flow = 0;
     if (bi < buyIdx.length && buyIdx[bi] === i) {
       bi++;
@@ -929,7 +941,7 @@ const signed = (x, f) => (x >= 0 ? "+" : "-") + f(Math.abs(x));
 let last = null;
 const kpi = (label, val, sub, extra) => `<div class="kpi ${extra || ""}"><span class="lbl">${label}</span><span class="val">${val}</span>${sub ? `<span class="sub">${sub}</span>` : ""}</div>`;
 function run() {
-  saveForm();
+  if (!st.loading && st.asset) saveForm();
   const asset = st.strategyAsset;
   StrategyUI.update($("single-strategy"), asset && (() => {
     const fx = {};
@@ -1090,7 +1102,7 @@ function restoreForm() {
   if (o.fxsrc) $("fxsrc").value = o.fxsrc;
   syncForm();
   formIds.forEach(k => { if (o[k] != null && (k !== "end" || o.endWasLatest === false)) $(k).value = o[k]; });
-  if (o.unit) st.pendingUnit = o.unit;
+
   $("frac").checked = o.frac !== false; $("adj").checked = !!o.adj;
   return o;
 }
@@ -1137,15 +1149,14 @@ window.addEventListener("drawdowncalculator", async e => {
   let sym = "^KS11", label = "코스피";
   let list = null;
   if (API.web) { try { list = await buildWebList(); } catch (e) { $("assetinfo").innerHTML = "<b>시세 목록을 불러오지 못했습니다</b><small></small>"; $("assetinfo").children[1].textContent = e.message; return; } }
-  if (saved && saved.sym && (!list || list.items.some(x => x.symbol === saved.sym))) {
-    sym = saved.sym; label = saved.symLabel || saved.sym;
+  if (typeof saved?.sym === "string" && saved.sym.trim()) {
+    sym = saved.sym.trim().toUpperCase(); label = saved.symLabel || saved.sym;
     if (![...$("preset").options].some(o => o.value === sym)) { const opt = document.createElement("option"); opt.value = sym; opt.textContent = label; (document.getElementById("og-custom") || $("preset")).append(opt); }
   }
   $("preset").value = sym;
   if (list) label = $("preset").selectedOptions[0]?.textContent || label;
   st.endWasLatest = saved?.endWasLatest !== false;
-  await selectSymbol(sym, label);
-  if (st.pendingUnit && [...$("unit").options].some(x => x.value === st.pendingUnit)) { $("unit").value = st.pendingUnit; run(); }
+  await selectSymbol(sym, label, saved?.unit);
 })();
 })();
 </script>
