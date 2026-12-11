@@ -1,9 +1,9 @@
 {
   "yield": {
-    "current": 4.92,
-    "previous": 5.07,
-    "date": "2026-12-09",
-    "source": "미 재무부 Daily Treasury Par Yield · 2026-12-02 비교",
+    "current": 4.93,
+    "previous": 5.08,
+    "date": "2026-12-10",
+    "source": "미 재무부 Daily Treasury Par Yield · 2026-12-03 비교",
     "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
   },
   "inventory": {
@@ -28,7 +28,7 @@
     "debt": "unavailable",
     "capex": "unavailable"
   },
-  "_attempted": "2026-12-10T19:34:12.954816+00:00",
+  "_attempted": "2026-12-11T10:10:55.108865+00:00",
   "_errors": {
     "fcf": "ValueError: CIK 320193: HTTPError: HTTP Error 403: Forbidden; CIK 789019: HTTPError: HTTP Error 403: Forbidden; CIK 1652044: HTTPError: HTTP Error 403: Forbidden; CIK 1018724: HTTPError: HTTP Error 403: Forbidden; CIK 1326801: HTTPError: HTTP Error 403: Forbidden",
     "debt": "ValueError: CIK 320193: HTTPError: HTTP Error 403: Forbidden; CIK 789019: HTTPError: HTTP Error 403: Forbidden; CIK 1652044: HTTPError: HTTP Error 403: Forbidden; CIK 1018724: HTTPError: HTTP Error 403: Forbidden; CIK 1326801: HTTPError: HTTP Error 403: Forbidden",
