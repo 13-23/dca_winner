@@ -1,12 +1,17 @@
 """Collect comparable public Treasury and NVIDIA observations."""
+import argparse
 import csv
 import datetime as dt
 import io
 import json
 import math
+import os
 import pathlib
 import re
+import time
+import urllib.error
 import urllib.request
+import zipfile
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
@@ -61,8 +66,67 @@ def collect():
     return yield_pair(rows, "FRED DGS10", "https://fred.stlouisfed.org/series/DGS10")
 
 
-def facts(cik):
-    return json.loads(get(f"{SEC}/api/xbrl/companyfacts/CIK{cik:010d}.json"))["facts"]["us-gaap"]
+class SecAccessError(ValueError):
+    """A public diagnostic containing only controlled text."""
+
+
+class NoSecRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+class SecClient:
+    """One serial client per update, shared by all SEC consumers."""
+
+    def __init__(self):
+        self.cache = {}
+        self.failures = {}
+        self.stop_reason = None
+        self.next_request = 0
+        self.opener = urllib.request.build_opener(NoSecRedirect())
+        self.archive = os.environ.get("SEC_COMPANYFACTS_ZIP")
+
+    def get(self, url):
+        if self.stop_reason:
+            raise SecAccessError(self.stop_reason)
+        contact = os.environ.get("SEC_CONTACT_EMAIL", "")
+        if not contact.isascii() or not re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+", contact) or not contact.isprintable():
+            raise SecAccessError("SEC_CONTACT_EMAIL missing or invalid")
+        request = urllib.request.Request(url)
+        request.add_unredirected_header("User-Agent", f"{UA} ({contact})")
+        time.sleep(max(0, self.next_request - time.monotonic()))
+        self.next_request = time.monotonic() + 0.5
+        try:
+            with self.opener.open(request, timeout=20) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            message = f"SEC HTTP {error.code}"
+            error.close()
+            if error.code in (403, 429):
+                self.stop_reason = message + " (remaining SEC requests suspended for this run)"
+            raise SecAccessError(self.stop_reason or message) from None
+        except (OSError, ValueError) as error:
+            raise SecAccessError(f"SEC request failed ({type(error).__name__})") from None
+
+    def facts(self, cik):
+        if cik in self.failures:
+            raise ValueError(self.failures[cik])
+        if cik not in self.cache:
+            filename = f"CIK{cik:010d}.json"
+            try:
+                if self.archive:
+                    with zipfile.ZipFile(self.archive) as archive, archive.open(filename) as member:
+                        payload = json.load(member)
+                else:
+                    payload = json.loads(self.get(f"{SEC}/api/xbrl/companyfacts/{filename}"))
+                if int(payload["cik"]) != cik or not isinstance(payload["facts"]["us-gaap"], dict):
+                    raise ValueError("unexpected issuer or taxonomy")
+                self.cache[cik] = payload["facts"]["us-gaap"]
+            except Exception as error:
+                reason = str(error) if isinstance(error, SecAccessError) else type(error).__name__
+                self.failures[cik] = f"CIK {cik}: Company Facts unavailable ({reason})"
+                raise ValueError(self.failures[cik]) from None
+        return self.cache[cik]
 
 
 def series(facts_data, tags, flow=False):
@@ -136,8 +200,8 @@ def earnings_values(html):
     return period, values
 
 
-def supplemental_quarter(last_period):
-    recent = json.loads(get(SEC + "/submissions/CIK0001045810.json"))["filings"]["recent"]
+def supplemental_quarter(last_period, client):
+    recent = json.loads(client.get(SEC + "/submissions/CIK0001045810.json"))["filings"]["recent"]
     for i, form in enumerate(recent["form"]):
         if form != "8-K" or "2.02" not in recent["items"][i].split(","):
             continue
@@ -145,26 +209,26 @@ def supplemental_quarter(last_period):
         if filed <= last_period:
             return None
         location = EDGAR + recent["accessionNumber"][i].replace("-", "") + "/"
-        filing = get(location + recent["primaryDocument"][i]).decode("utf-8")
+        filing = client.get(location + recent["primaryDocument"][i]).decode("utf-8")
         exhibit = re.search(r'href="(q[1-4]fy\d+pr\.htm)"', filing, re.I)
         if not exhibit:
             continue
         url = location + exhibit[1]
-        period, values = earnings_values(get(url).decode("utf-8"))
+        period, values = earnings_values(client.get(url).decode("utf-8"))
         if period > last_period:
             return period, values, url
         return None
     return None
 
 
-def sec_quarters():
-    company = facts(1045810)
+def sec_quarters(client):
+    company = client.facts(1045810)
     revenue = series(company, REVENUE, True)
     balances = {key: series(company, tags) for key, tags in BALANCES.items()}
     url = "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json"
     latest = max(set(revenue).intersection(*map(set, balances.values())))
     try:
-        supplement = supplemental_quarter(latest)
+        supplement = supplemental_quarter(latest, client)
         if supplement:
             period, values, url = supplement
             revenue[period] = values["revenue"]
@@ -202,9 +266,9 @@ def newsroom_quarters():
     return revenue, balances, "NVIDIA 공식 실적 발표", max(releases, key=lambda row: row[0])[2]
 
 
-def nv():
+def nv(client=None):
     try:
-        return growth_gaps(*sec_quarters())
+        return growth_gaps(*sec_quarters(client or SecClient()))
     except Exception as error:
         print("SEC NVIDIA:", error)
     return growth_gaps(*newsroom_quarters())
@@ -229,108 +293,96 @@ def growth_gaps(revenue, balances, source, url):
 
 BIGTECH = (320193, 789019, 1652044, 1018724, 1326801)
 CFO = ("NetCashProvidedByUsedInOperatingActivities",)
-CAPEX = ("PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets")
+# Cash purchases of PP&E. Broader productive-asset tags may include other assets.
+CAPEX = ("PaymentsToAcquirePropertyPlantAndEquipment",)
 CASH = ("CashAndCashEquivalentsAtCarryingValue",)
-DEBT_CURRENT = ("LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent")
-DEBT_LONG = ("LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligationsNoncurrent")
+DEBT_CURRENT = ("LongTermDebtCurrent",)
+DEBT_LONG = ("LongTermDebtNoncurrent",)
+ANNUAL_FORMS = ("10-K", "10-K/A")
+METRIC_SOURCES = {
+    "fcf": "영업활동 현금흐름 − 유형자산 현금 취득액",
+    "debt": "장기차입금(유동+비유동) − 현금및현금성자산 · 별도 단기차입금 제외",
+    "capex": "유형자산 현금 취득액",
+}
 
 
-def annual_series(company, tags):
-    out = {}
+def fiscal_rows(company, tags, instant=False):
+    rows = {}
     for tag in tags:
         for row in company.get(tag, {}).get("units", {}).get("USD", []):
-            if row.get("form") not in ("10-K", "10-K/A") or not row.get("start"):
+            value = row.get("val")
+            if row.get("form") not in ANNUAL_FORMS or type(value) not in (int, float) or not math.isfinite(value):
                 continue
-            end = dt.date.fromisoformat(row["end"])
-            if not 350 <= (end - dt.date.fromisoformat(row["start"])).days <= 380:
+            start, end = row.get("start"), dt.date.fromisoformat(row["end"])
+            if instant:
+                if start:
+                    continue
+            elif not start or not 350 <= (end - dt.date.fromisoformat(start)).days <= 380:
                 continue
-            if end not in out or row["filed"] > out[end]["filed"]:
-                out[end] = row
-    return {day: row["val"] for day, row in out.items()}
+            if end not in rows or row["filed"] > rows[end]["filed"]:
+                rows[end] = row
+    return rows
 
 
-def bigtech_fcf():
-    # Sum each company's latest two completed fiscal years, not quarterly guidance.
-    current = previous = 0
-    periods = []
-    errors = []
+def issuer_metrics(company, cik):
+    cfo = fiscal_rows(company, CFO)
+    capex = fiscal_rows(company, CAPEX)
+    cash, short, long = (fiscal_rows(company, tags, instant=True) for tags in (CASH, DEBT_CURRENT, DEBT_LONG))
+    # Assets anchors the latest annual balance sheet even if a required cash-flow tag disappeared.
+    assets = fiscal_rows(company, ("Assets",), instant=True)
+    years = sorted(set(cfo) | set(capex) | set(assets))
+    if len(years) < 2 or not 350 <= (years[-1] - years[-2]).days <= 380:
+        raise ValueError(f"CIK {cik}: missing consecutive fiscal years")
+    latest, prior = years[-2:][::-1]
+    amounts = {key: {} for key in METRIC_SOURCES}
+    for day in (latest, prior):
+        if day in capex and capex[day]["val"] >= 0:
+            amounts["capex"][day] = capex[day]["val"]
+            if day in cfo and cfo[day]["start"] == capex[day]["start"]:
+                amounts["fcf"][day] = cfo[day]["val"] - capex[day]["val"]
+        if day in short and day in long and day in cash:
+            amounts["debt"][day] = short[day]["val"] + long[day]["val"] - cash[day]["val"]
+    components = {}
+    for key, series_values in amounts.items():
+        if len(series_values) == 2:
+            components[key] = {
+                "cik": cik, "date": latest.isoformat(), "previous_date": prior.isoformat(),
+                "current": series_values[latest] / 1e9, "previous": series_values[prior] / 1e9,
+                "url": f"{SEC}/api/xbrl/companyfacts/CIK{cik:010d}.json",
+            }
+    return components
+
+
+def bigtech(client):
+    components = {key: [] for key in METRIC_SOURCES}
+    errors = {}
     for cik in BIGTECH:
         try:
-            company = facts(cik)
-            cfo, capex = annual_series(company, CFO), annual_series(company, CAPEX)
-            common = sorted(set(cfo) & set(capex))
-            if len(common) < 2:
-                raise ValueError(f"Insufficient annual periods: CFO={len(cfo)}, CAPEX={len(capex)}, common={len(common)}")
-            latest, prior = common[-2:][::-1]
-            if not 350 <= (latest - prior).days <= 380:
-                raise ValueError("Nonconsecutive fiscal years")
-            current += cfo[latest] - capex[latest]
-            previous += cfo[prior] - capex[prior]
-            periods.append(latest)
-        except Exception as error:
-            errors.append(f"CIK {cik}: {type(error).__name__}: {error}")
-    if errors:
-        raise ValueError("; ".join(errors))
-    return {"fcf": {"current": current / 1e9, "previous": previous / 1e9,
-                    "date": min(periods).isoformat(),
-                    "source": "SEC 10-K · AAPL/MSFT/GOOGL/AMZN/META · 최근 2개 회계연도 FCF 합계 · 가장 오래된 결산일 기준",
-                    "url": "https://www.sec.gov/edgar/search/"}}
-
-
-
-def bigtech_debt():
-    # Comparable annual snapshots; explicitly exclude lease liabilities and
-    # commercial paper where not included in the long-term debt tags.
-    current = previous = 0
-    periods, errors = [], []
-    for cik in BIGTECH:
-        try:
-            company = facts(cik)
-            cash = series(company, CASH)
-            short = series(company, ("LongTermDebtCurrent",))
-            long = series(company, ("LongTermDebtNoncurrent",))
-            annual = annual_series(company, CFO)
-            common = sorted(set(cash) & set(short) & set(long) & set(annual))
-            if len(common) < 2:
-                raise ValueError("Missing comparable annual debt or cash facts")
-            latest, prior = common[-2:][::-1]
-            if not 350 <= (latest - prior).days <= 380:
-                raise ValueError("Nonconsecutive fiscal years")
-            current += short[latest] + long[latest] - cash[latest]
-            previous += short[prior] + long[prior] - cash[prior]
-            periods.append(latest)
-        except Exception as error:
-            errors.append(f"CIK {cik}: {type(error).__name__}: {error}")
-    if errors:
-        raise ValueError("; ".join(errors))
-    return {"debt": {"current": current / 1e9, "previous": previous / 1e9,
-                     "date": min(periods).isoformat(),
-                     "source": "SEC 10-K · 5개사 장기차입금(유동+비유동)−현금성자산 · 별도 단기차입금 제외 · 최근 2개 회계연도",
-                     "url": "https://www.sec.gov/edgar/search/"}}
-
-
-def bigtech_capex():
-    # Cash purchases of PP&E, excluding noncash leases and guidance.
-    current = previous = 0
-    periods = []
-    details = []
-    for cik in BIGTECH:
-        values = annual_series(facts(cik), CAPEX)
-        if len(values) < 2:
-            raise ValueError(f"CIK {cik}: missing annual CAPEX")
-        latest, prior = sorted(values)[-2:][::-1]
-        if not 350 <= (latest - prior).days <= 380:
-            raise ValueError(f"CIK {cik}: nonconsecutive fiscal years")
-        current += values[latest]
-        previous += values[prior]
-        periods.append(latest)
-        details.append({"cik": cik, "date": latest.isoformat(), "previous_date": prior.isoformat(),
-                        "current": values[latest] / 1e9, "previous": values[prior] / 1e9,
-                        "url": f"{SEC}/api/xbrl/companyfacts/CIK{cik:010d}.json"})
-    return {"capex": {"current": current / 1e9, "previous": previous / 1e9,
-                      "date": min(periods).isoformat(), "unit": "USD billion",
-                      "source": "SEC 10-K · cash PP&E purchases · five companies",
-                      "url": "https://www.sec.gov/edgar/search/", "components": details}}
+            values = issuer_metrics(client.facts(cik), cik)
+        except ValueError as error:
+            values = {}
+            reason = str(error)
+        else:
+            reason = f"CIK {cik}: missing comparable annual USD facts"
+        for key, rows in components.items():
+            if key in values:
+                rows.append(values[key])
+            else:
+                errors.setdefault(key, []).append(reason)
+        if client.stop_reason and not client.archive:
+            break
+    source = "SEC Company Facts ZIP" if client.archive else "SEC Company Facts API"
+    result = {}
+    for key, rows in components.items():
+        if len(rows) == len(BIGTECH):
+            result[key] = {
+                "current": sum(row["current"] for row in rows),
+                "previous": sum(row["previous"] for row in rows),
+                "date": min(row["date"] for row in rows), "unit": "USD billion",
+                "source": f"{source} · 10-K · AAPL/MSFT/GOOGL/AMZN/META · {METRIC_SOURCES[key]} · 최근 2개 회계연도 · 가장 오래된 결산일",
+                "url": "https://www.sec.gov/edgar/search/", "components": rows,
+            }
+    return result, {key: "; ".join(messages) for key, messages in errors.items()}
 
 
 def update(path=pathlib.Path("data/ai-cycle.json")):
@@ -338,19 +390,31 @@ def update(path=pathlib.Path("data/ai-cycle.json")):
     old = json.loads(path.read_text()) if path.exists() else {}
     status = {}
     errors = {}
-    for keys, collect_source in [(("yield",), collect), (tuple(BALANCES), nv), (("fcf",), bigtech_fcf), (("debt",), bigtech_debt), (("capex",), bigtech_capex)]:
-        try:
-            for key, item in collect_source().items():
-                if key in old and item["date"] < old[key]["date"]:
-                    status[key] = "retained"
-                    continue
-                old[key] = item
-                status[key] = "ok"
-        except Exception as error:
-            for key in keys:
+    client = SecClient()
+
+    def record(keys, values, failures):
+        for key in keys:
+            if key not in values:
                 status[key] = "retained" if key in old else "unavailable"
-                errors[key] = f"{type(error).__name__}: {error}"
-            print(keys, error)
+                errors[key] = failures[key]
+            elif key in old and values[key]["date"] < old[key]["date"]:
+                status[key] = "retained"
+                errors[key] = "Source period precedes the saved observation"
+            else:
+                old[key] = values[key]
+                status[key] = "ok"
+
+    for keys, collector in [(("yield",), collect), (tuple(BALANCES), lambda: nv(client))]:
+        try:
+            values = collector()
+            record(keys, values, dict.fromkeys(keys, "Missing observation"))
+        except Exception as error:
+            record(keys, {}, dict.fromkeys(keys, f"{type(error).__name__}: {error}"))
+    try:
+        values, failures = bigtech(client)
+        record(METRIC_SOURCES, values, failures)
+    except Exception as error:
+        record(METRIC_SOURCES, {}, dict.fromkeys(METRIC_SOURCES, f"Financial collection failed ({type(error).__name__})"))
     old.update(_status=status, _errors=errors, _attempted=dt.datetime.now(dt.timezone.utc).isoformat())
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(old, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -359,4 +423,17 @@ def update(path=pathlib.Path("data/ai-cycle.json")):
 
 
 if __name__ == "__main__":
-    update()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--diagnose-cik", type=int, choices=BIGTECH, help="inspect one issuer without writing data")
+    args = parser.parse_args()
+    if args.diagnose_cik is None:
+        update()
+    else:
+        client = SecClient()
+        try:
+            metrics = issuer_metrics(client.facts(args.diagnose_cik), args.diagnose_cik)
+        except ValueError as error:
+            parser.exit(1, f"{error}\n")
+        print(json.dumps({"cik": args.diagnose_cik, "unit": "USD billion", "metrics": metrics}))
+        if metrics.keys() != METRIC_SOURCES.keys():
+            parser.exit(1, "Incomplete annual metrics\n")
