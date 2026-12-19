@@ -28,7 +28,7 @@
     "debt": "unavailable",
     "capex": "unavailable"
   },
-  "_attempted": "2026-12-19T05:00:49.624542+00:00",
+  "_attempted": "2026-12-19T14:05:09.381417+00:00",
   "_errors": {
     "fcf": "ValueError: CIK 320193: HTTPError: HTTP Error 403: Forbidden; CIK 789019: HTTPError: HTTP Error 403: Forbidden; CIK 1652044: HTTPError: HTTP Error 403: Forbidden; CIK 1018724: HTTPError: HTTP Error 403: Forbidden; CIK 1326801: HTTPError: HTTP Error 403: Forbidden",
     "debt": "ValueError: CIK 320193: HTTPError: HTTP Error 403: Forbidden; CIK 789019: HTTPError: HTTP Error 403: Forbidden; CIK 1652044: HTTPError: HTTP Error 403: Forbidden; CIK 1018724: HTTPError: HTTP Error 403: Forbidden; CIK 1326801: HTTPError: HTTP Error 403: Forbidden",
