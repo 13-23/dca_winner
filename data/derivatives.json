@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-18T20:29:47.392530+00:00",
+  "updated": "2026-12-19T05:00:28.617934+00:00",
   "source": "CFTC Traders in Financial Futures · futures only",
   "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
   "items": [
     {
       "id": "sp500",
-      "status": "available",
+      "status": "retained",
       "futuresOnly": {
         "id": "sp500",
         "label": "S&P 500 E-mini 선물",
@@ -41,11 +41,11 @@
         "source": "CFTC Traders in Financial Futures · futures-and-options combined",
         "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm"
       },
-      "combinedStatus": "available"
+      "combinedStatus": "retained"
     },
     {
       "id": "nasdaq100",
-      "status": "available",
+      "status": "retained",
       "futuresOnly": {
         "id": "nasdaq100",
         "label": "나스닥100 선물",
@@ -81,7 +81,7 @@
         "source": "CFTC Traders in Financial Futures · futures-and-options combined",
         "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm"
       },
-      "combinedStatus": "available"
+      "combinedStatus": "retained"
     }
   ]
 }
