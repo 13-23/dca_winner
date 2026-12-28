@@ -63,6 +63,8 @@ jobs:
         run: python drawdown_analysis.py
 
       - name: AI 사이클 공개 지표 갱신
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
         run: python update_ai_cycle.py
 
       - name: 바뀐 시세 저장

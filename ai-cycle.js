@@ -22,22 +22,42 @@ link.hidden=true;
 source.parentElement.append(" ",link);
 return {id,dir,threshold,days,a,b,date,source,status,inputs,link,manual:inputs.some(el=>el.value)};
 });
+// The editable CAPEX signal uses guidance growth (%). Annual cash purchases are reported separately.
+const capexRow = document.createElement("tr");
+body.append(capexRow);
+const capexCells = Array.from({length: 6}, () => {
+    const cell = document.createElement("td");
+    capexRow.append(cell);
+    return cell;
+});
+capexCells[0].textContent = "빅테크 연간 유형자산 현금 취득액 (십억 USD)";
+function renderCapex() {
+    const point = automatic.capex;
+    const available = point?.unit === "USD billion" && Number.isFinite(point.current) && Number.isFinite(point.previous);
+    const values = available ? [point.current, point.previous, point.date, point.source] : ["", "", "", ""];
+    values.forEach((value, index) => { capexCells[index + 1].textContent = value });
+    const status = automatic._status?.capex;
+    capexCells[5].textContent = status === "retained" ? "자동 수집 실패 · 이전 값 유지" :
+        status === "unavailable" ? "자동 수집 실패" : available ? "연간 실적" : "자료 부족";
+}
 function applyAutomatic(){
 for(const r of rows){
 if(r.manual)continue;
-r.inputs.forEach((input,i)=>{input.value=automatic[r.id]?.[fields[i]]??""});
+const point=r.id === "capex" ? undefined : automatic[r.id];
+r.inputs.forEach((input,i)=>{input.value=point?.[fields[i]]??""});
 }
 }
 function render(){let warnings=0,valid=0;for(const r of rows){const age=(Date.now()-Date.parse(r.date.value))/86400000;const a=r.a.valueAsNumber,b=r.b.valueAsNumber;
-const autoStatus=automatic._status?.[r.id];
-const label=r.manual?"직접 입력":autoStatus==="retained"?"자동 · 이전 값 유지":autoStatus==="ok"?"자동":autoStatus==="unavailable"?"자동 수집 실패":"";
-const url=automatic[r.id]?.url;
+const autoStatus=r.id === "capex" ? undefined : automatic._status?.[r.id];
+const label=r.manual?"직접 입력":autoStatus==="retained"?"자동 수집 실패 · 이전 값 유지":autoStatus==="ok"?"자동":autoStatus==="unavailable"?"자동 수집 실패":"";
+const url=r.id === "capex" ? undefined : automatic[r.id]?.url;
 r.link.hidden=r.manual||typeof url!=="string"||!/^https:\/\/(?:www\.sec\.gov|data\.sec\.gov|home\.treasury\.gov|fred\.stlouisfed\.org|nvidianews\.nvidia\.com)\//.test(url);
 if(!r.link.hidden)r.link.href=url;
 const setStatus=message=>{r.status.textContent=[label,message].filter(Boolean).join(" · ")};
 if(!Number.isFinite(a)||!Number.isFinite(b)||!r.source.value.trim()||!Number.isFinite(age)||age< -1||age>r.days){setStatus("자료 부족 / 오래됨");continue}
 const relative=["gpu","used"].includes(r.id);if(relative&&b<=0){setStatus("비교값 오류");continue}
 const delta=relative?100*(a-b)/b:a-b;const warn=delta*r.dir>=r.threshold;valid++;warnings+=Number(warn);setStatus((delta>0?"+":"")+delta.toFixed(2)+(relative?"%":["fcf","debt"].includes(r.id)?"십억 USD":r.id==="cds"?"bp":"%p")+" · "+(warn?"주의":"기준 미충족"));}
+renderCapex();
 summary.textContent="유효 지표 "+valid+"/"+rows.length+" · 주의 "+warnings+"개 (임시 기준, 백테스트 미실시) · "+loadMessage;}
 for(const r of rows)for(const el of r.inputs)el.addEventListener("input",()=>{r.manual=true;render()});
 document.getElementById("ai-save").addEventListener("click",()=>{
@@ -69,7 +89,7 @@ if(!response.ok)throw Error("unavailable");
 return response.json();
 }).then(data=>{
 automatic=data;
-loadMessage="자동 수집 "+rows.filter(r=>automatic[r.id]).length+"/"+rows.length;
+loadMessage="자동 수집 "+rows.filter(r=>r.id !== "capex" && automatic[r.id]).length+"개 경보 지표";
 applyAutomatic();
 render();
 }).catch(()=>{
