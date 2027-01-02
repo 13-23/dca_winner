@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T05:57:47.229473+00:00",
+  "updated": "2027-01-02T15:17:29.716476+00:00",
   "source": "CFTC Traders in Financial Futures · futures only",
   "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
   "items": [
@@ -23,7 +23,7 @@
         "source": "CFTC Traders in Financial Futures · futures only",
         "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm"
       },
-      "fetchedAt": "2027-01-02T05:57:47.229473+00:00",
+      "fetchedAt": "2027-01-02T15:17:29.716476+00:00",
       "combined": {
         "id": "sp500",
         "label": "S&P 500 E-mini 선물",
@@ -63,7 +63,7 @@
         "source": "CFTC Traders in Financial Futures · futures only",
         "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm"
       },
-      "fetchedAt": "2027-01-02T05:57:47.229473+00:00",
+      "fetchedAt": "2027-01-02T15:17:29.716476+00:00",
       "combined": {
         "id": "nasdaq100",
         "label": "나스닥100 선물",
